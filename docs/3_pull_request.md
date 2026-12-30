@@ -9,7 +9,7 @@
 터미널의 `shop-ci` 폴더에서 새 브랜치를 만듭니다.
 
 ```bash
-git switch -c day18-cancel-test
+git switch -c day18-cancel-test2
 ```
 
 - [ ] TODO 5: `shop-ci` 폴더에서 Codex 를 열고, 아래 요청문으로 주문 취소 테스트 더하기
@@ -29,7 +29,7 @@ git switch -c day18-cancel-test
 ```bash
 git add .
 git commit -m "주문 취소 테스트 더하기"
-git push -u origin day18-cancel-test
+git push -u origin day18-cancel-test2
 ```
 
 - [ ] GitHub 의 `shop-ci` 저장소에서 **Compare & pull request** 를 누르고 **Create pull request** 를 눌러 PR 열기
