@@ -46,3 +46,15 @@ def test_order_stock(
 
 # ---------- 직접 하기: Codex 와 테스트 하나 더 ----------
 # TODO 5: docs/3_pull_request.md 의 요청문으로 Codex 에게 주문 취소 테스트를 부탁해 아래에 더합니다
+
+
+def test_cancel_order_restores_stock(client: TestClient, shop_db: sqlite3.Connection, hong: dict[str, str]) -> None:
+    """1번 상품을 1개 주문한 뒤 취소하면 성공하고 재고가 4개로 돌아옵니다."""
+    ordered = client.post("/orders", json={"product_number": 1, "quantity": 1}, headers=hong)
+    assert ordered.status_code == 200
+    assert read_stock(shop_db) == 3
+
+    order_number = ordered.json()["order_number"]
+    canceled = client.post(f"/orders/{order_number}/cancel", headers=hong)
+    assert canceled.status_code == 200
+    assert read_stock(shop_db) == 4
