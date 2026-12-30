@@ -79,6 +79,9 @@ def client(shop_db: sqlite3.Connection) -> Iterator[TestClient]:
 # 요청: client.post("/login", json={"login_id": "hong", "password": "hong1234"}). 응답 본문은 .json() 으로 읽습니다
 # 응답 본문의 예: {"token": "받은 토큰"}
 # 돌려주는 값의 형식: {"Authorization": "Bearer 토큰"}
+@pytest.fixture
 def hong(client: TestClient) -> dict[str, str]:
     """hong 으로 로그인해 요청에 넣을 헤더를 만듭니다."""
-    pass
+    response = client.post("/login", json={"login_id": "hong", "password": "hong1234"})
+    assert response.status_code == 200
+    return {"Authorization": f"Bearer {response.json()['token']}"}
